@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pink Daisy Surprise</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    background:linear-gradient(to bottom,#050505,#120012,#1a001f);
+    overflow:hidden;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-family:Arial, sans-serif;
+}
+
+/* START SCREEN */
+
+.start-screen{
+    position:absolute;
+    width:100%;
+    height:100%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    background:rgba(0,0,0,0.9);
+    z-index:100;
+    transition:1s;
+}
+
+.surprise-text{
+    color:#ffb6d9;
+    font-size:26px;
+    margin-bottom:25px;
+    letter-spacing:2px;
+    text-shadow:0 0 15px pink;
+    animation:glow 2s infinite alternate;
+}
+
+@keyframes glow{
+    from{
+        opacity:.7;
+        transform:translateY(0px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(-5px);
+    }
+}
+
+.start-btn{
+    padding:16px 45px;
+    border:none;
+    border-radius:50px;
+    font-size:22px;
+    font-weight:bold;
+    cursor:pointer;
+    background:linear-gradient(45deg,#ff7eb3,#ff4f9a);
+    color:white;
+    box-shadow:0 0 30px pink;
+    animation:pulse 1.5s infinite;
+}
+
+@keyframes pulse{
+    0%{
+        transform:scale(1);
+    }
+    50%{
+        transform:scale(1.08);
+    }
+    100%{
+        transform:scale(1);
+    }
+}
+
+/* MAIN */
+
+.container{
+    opacity:0;
+    transition:2s;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    position:relative;
+}
+
+/* LOVE TEXT */
+
+.love-text{
+    color:white;
+    font-size:55px;
+    letter-spacing:5px;
+    margin-bottom:25px;
+    text-shadow:
+    0 0 10px white,
+    0 0 20px pink,
+    0 0 40px pink;
+    animation:textGlow 2s infinite alternate;
+}
+.sub-text{
+    display:block;
+    font-size:22px;
+    margin-top:10px;
+    color:#ffd6ec;
+    letter-spacing:2px;
+    text-shadow:
+    0 0 10px pink,
+    0 0 20px #ff69b4;
+    animation:glow 2s infinite alternate;
+}
+
+@keyframes textGlow{
+    from{
+        transform:scale(1);
+    }
+    to{
+        transform:scale(1.03);
+    }
+}
+
+/* FLOWER AREA */
+
+.flower-box{
+    position:relative;
+    width:350px;
+    height:450px;
+}
+
+/* STEMS */
+
+.stem{
+    position:absolute;
+    bottom:0;
+    width:7px;
+    background:#42ff6f;
+    border-radius:20px;
+    transform-origin:bottom;
+    animation:growStem 2s forwards;
+}
+
+.stem1{
+    height:260px;
+    left:165px;
+}
+
+.stem2{
+    height:210px;
+    left:105px;
+    transform:rotate(-10deg);
+    animation-delay:.4s;
+}
+
+.stem3{
+    height:220px;
+    left:225px;
+    transform:rotate(10deg);
+    animation-delay:.8s;
+}
+
+@keyframes growStem{
+    from{
+        transform:scaleY(0);
+    }
+    to{
+        transform:scaleY(1);
+    }
+}
+
+/* LEAVES */
+
+.leaf{
+    position:absolute;
+    width:45px;
+    height:22px;
+    background:#42ff6f;
+    border-radius:50px 50px 50px 0;
+    opacity:0;
+    animation:leafGrow 1s forwards;
+}
+
+@keyframes leafGrow{
+    from{
+        opacity:0;
+        transform:scale(0);
+    }
+    to{
+        opacity:1;
+        transform:scale(1);
+    }
+}
+
+.leaf1{
+    left:150px;
+    bottom:140px;
+    transform:rotate(-40deg);
+    animation-delay:1.8s;
+}
+
+.leaf2{
+    left:165px;
+    bottom:200px;
+    transform:rotate(140deg);
+    animation-delay:2s;
+}
+
+.leaf3{
+    left:90px;
+    bottom:120px;
+    transform:rotate(-30deg);
+    animation-delay:2.2s;
+}
+
+.leaf4{
+    left:220px;
+    bottom:150px;
+    transform:rotate(140deg);
+    animation-delay:2.4s;
+}
+
+/* DAISIES */
+
+.daisy{
+    position:absolute;
+    opacity:0;
+    animation:bloom 2s forwards;
+}
+
+.daisy1{
+    left:125px;
+    bottom:235px;
+    animation-delay:2s;
+}
+
+.daisy2{
+    left:60px;
+    bottom:190px;
+    animation-delay:2.6s;
+}
+
+.daisy3{
+    left:190px;
+    bottom:195px;
+    animation-delay:3s;
+}
+
+@keyframes bloom{
+    from{
+        opacity:0;
+        transform:scale(0) rotate(0deg);
+    }
+    to{
+        opacity:1;
+        transform:scale(1) rotate(360deg);
+    }
+}
+
+/* FLOWER */
+
+.flower{
+    position:relative;
+    width:90px;
+    height:90px;
+}
+
+.petal{
+    position:absolute;
+    width:20px;
+    height:45px;
+    background:white;
+    border-radius:50%;
+    left:35px;
+    top:22px;
+    transform-origin:center 24px;
+    box-shadow:0 0 12px rgba(255,255,255,0.8);
+}
+
+.center{
+    position:absolute;
+    width:24px;
+    height:24px;
+    background:gold;
+    border-radius:50%;
+    left:33px;
+    top:33px;
+    box-shadow:0 0 20px yellow;
+}
+
+/* PINK LIGHTS */
+
+.sparkle{
+    position:absolute;
+    width:4px;
+    height:4px;
+    background:pink;
+    border-radius:50%;
+    box-shadow:0 0 10px pink;
+    animation:float linear infinite;
+}
+
+@keyframes float{
+    from{
+        transform:translateY(100vh);
+        opacity:0;
+    }
+
+    20%{
+        opacity:1;
+    }
+
+    to{
+        transform:translateY(-100vh);
+        opacity:0;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- START -->
+
+<div class="start-screen" id="startScreen">
+
+    <div class="surprise-text">
+        I HAVE A SURPRISE TO YOU 💖
+    </div>
+
+    <button class="start-btn" onclick="startAnimation()">
+        CLICK ME
+    </button>
+
+</div>
+
+<!-- MAIN -->
+
+<div class="container" id="main">
+
+    <<div class="love-text">
+    I ❤ YOU KRISTEL <br>
+    <span class="sub-text">
+        these daisies are for you 🌼
+    </span>
+</div>
+
+    <div class="flower-box">
+
+        <!-- STEMS -->
+        <div class="stem stem1"></div>
+        <div class="stem stem2"></div>
+        <div class="stem stem3"></div>
+
+        <!-- LEAVES -->
+        <div class="leaf leaf1"></div>
+        <div class="leaf leaf2"></div>
+        <div class="leaf leaf3"></div>
+        <div class="leaf leaf4"></div>
+
+        <!-- FLOWER 1 -->
+        <div class="daisy daisy1">
+            <div class="flower">
+
+                <div class="petal" style="transform:rotate(0deg)"></div>
+                <div class="petal" style="transform:rotate(30deg)"></div>
+                <div class="petal" style="transform:rotate(60deg)"></div>
+                <div class="petal" style="transform:rotate(90deg)"></div>
+                <div class="petal" style="transform:rotate(120deg)"></div>
+                <div class="petal" style="transform:rotate(150deg)"></div>
+                <div class="petal" style="transform:rotate(180deg)"></div>
+                <div class="petal" style="transform:rotate(210deg)"></div>
+                <div class="petal" style="transform:rotate(240deg)"></div>
+                <div class="petal" style="transform:rotate(270deg)"></div>
+                <div class="petal" style="transform:rotate(300deg)"></div>
+                <div class="petal" style="transform:rotate(330deg)"></div>
+
+                <div class="center"></div>
+
+            </div>
+        </div>
+
+        <!-- FLOWER 2 -->
+        <div class="daisy daisy2">
+            <div class="flower">
+
+                <div class="petal" style="transform:rotate(0deg)"></div>
+                <div class="petal" style="transform:rotate(30deg)"></div>
+                <div class="petal" style="transform:rotate(60deg)"></div>
+                <div class="petal" style="transform:rotate(90deg)"></div>
+                <div class="petal" style="transform:rotate(120deg)"></div>
+                <div class="petal" style="transform:rotate(150deg)"></div>
+                <div class="petal" style="transform:rotate(180deg)"></div>
+                <div class="petal" style="transform:rotate(210deg)"></div>
+                <div class="petal" style="transform:rotate(240deg)"></div>
+                <div class="petal" style="transform:rotate(270deg)"></div>
+                <div class="petal" style="transform:rotate(300deg)"></div>
+                <div class="petal" style="transform:rotate(330deg)"></div>
+
+                <div class="center"></div>
+
+            </div>
+        </div>
+
+        <!-- FLOWER 3 -->
+        <div class="daisy daisy3">
+            <div class="flower">
+
+                <div class="petal" style="transform:rotate(0deg)"></div>
+                <div class="petal" style="transform:rotate(30deg)"></div>
+                <div class="petal" style="transform:rotate(60deg)"></div>
+                <div class="petal" style="transform:rotate(90deg)"></div>
+                <div class="petal" style="transform:rotate(120deg)"></div>
+                <div class="petal" style="transform:rotate(150deg)"></div>
+                <div class="petal" style="transform:rotate(180deg)"></div>
+                <div class="petal" style="transform:rotate(210deg)"></div>
+                <div class="petal" style="transform:rotate(240deg)"></div>
+                <div class="petal" style="transform:rotate(270deg)"></div>
+                <div class="petal" style="transform:rotate(300deg)"></div>
+                <div class="petal" style="transform:rotate(330deg)"></div>
+
+                <div class="center"></div>
+
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+function startAnimation(){
+
+    document.getElementById("startScreen").style.opacity="0";
+
+    setTimeout(()=>{
+
+        document.getElementById("startScreen").style.display="none";
+
+        document.getElementById("main").style.opacity="1";
+
+    },1000);
+
+}
+
+/* SPARKLES */
+
+for(let i=0;i<80;i++){
+
+    let sparkle=document.createElement("div");
+
+    sparkle.classList.add("sparkle");
+
+    sparkle.style.left=Math.random()*100+"%";
+
+    sparkle.style.animationDuration=
+    (Math.random()*4+2)+"s";
+
+    sparkle.style.animationDelay=
+    Math.random()*5+"s";
+
+    document.body.appendChild(sparkle);
+
+}
+
+</script>
+
+</body>
+</html>
